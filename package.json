@@ -1,0 +1,37 @@
+{
+  "name": "internship-backend",
+  "version": "1.0.0",
+  "description": "REST API built with Express, MongoDB and layered architecture",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "npm run build && concurrently --kill-others \"npm:dev:server\" \"npm:dev:server:build\" \"npm:dev:client\"",
+    "dev:server": "node --watch dist/server.js",
+    "dev:server:build": "tsc --watch",
+    "dev:client": "npm --prefix client run build -- --watch",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "npm --prefix client run build",
+    "build:server": "tsc",
+    "start": "node dist/server.js",
+    "check": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "mongoose": "^9.0.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^24.10.1",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}
